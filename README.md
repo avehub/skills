@@ -39,6 +39,7 @@ python scripts/evaluate-skills.py --all
 
 | Name | Description | Version |
 | --- | --- | --- |
+| `captcha-ocr` | 短字符图形验证码识别执行引擎与训练闭环。用本地字体库 + 旋转扫描 + F1 轮廓匹配识别验证码，并提供按站点的自学习闭环（把站点确认过的答案存成该站自己的字形模板），以及规范化的人工标注语料训练流程。当用户要求识别图形验证码、开发或调试验证码识别脚本、给自动化流程接入验证码、测量某站点验证码准确率、搭建人工复核流程，或处理字符粘连/重叠的验证码时使用。 | `1.0.0` |
 | `example-skill` | Example-only Skill that demonstrates the repository format, explicit inputs, a deterministic workflow, and evaluation boundaries. Use when validating this repository's Skill lifecycle. | `1.0.0` |
 
 <!-- SKILLS:END -->
