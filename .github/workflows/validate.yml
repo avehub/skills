@@ -1,0 +1,29 @@
+name: Validate skills
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate Skill files
+        run: python scripts/validate-skills.py
+      - name: Check generated README index
+        run: python scripts/generate-index.py --check
+      - name: Check Skill versions
+        run: python scripts/check-versions.py
+      - name: Check evaluation materials
+        run: python scripts/evaluate-skills.py --all
+      - name: Compile management scripts
+        run: python -m compileall -q scripts
